@@ -50,7 +50,11 @@ param([switch]$Uninstall)
   function SpOut {
     $ErrorActionPreference = 'Continue'
     $out = & $script:Spicetify @args 2>$null
-    return (($out | Out-String).Trim())
+    # La primera vez Spicetify genera config-xpui.ini y lo anuncia con una linea extra:
+    # se devuelve solo la ultima linea no vacia.
+    $lines = @(($out | Out-String) -split "`r?`n" | Where-Object { $_.Trim() -ne '' })
+    if ($lines.Count -eq 0) { return '' }
+    return $lines[-1].Trim()
   }
 
   try {
@@ -109,6 +113,7 @@ param([switch]$Uninstall)
     Ok "Spicetify $(SpOut -v) en $($script:Spicetify)"
 
     # Crea la configuracion de Spicetify si es la primera vez y lee las rutas de Spotify
+    $null = SpOut config spotify_path
     $spotifyPath = SpOut config spotify_path
     $prefsPath = SpOut config prefs_path
     if (-not $spotifyPath -or -not (Test-Path $spotifyPath)) {

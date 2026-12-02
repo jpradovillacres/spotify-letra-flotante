@@ -126,8 +126,11 @@ main() {
   ok "Spicetify $("$SPICETIFY" -v 2>/dev/null || echo) en $SPICETIFY"
 
   # Crea la configuración de Spicetify si es la primera vez y lee las rutas de Spotify
+  # (La primera vez Spicetify genera config-xpui.ini y lo anuncia con una línea extra;
+  # por eso se llama una vez antes y luego se toma solo la última línea.)
   local spotify_path prefs_path
-  spotify_path="$(sp config spotify_path 2>/dev/null || true)"
+  sp config spotify_path >/dev/null 2>&1 || true
+  spotify_path="$(sp config spotify_path 2>/dev/null | tail -n 1 || true)"
 
   # Flatpak: Spicetify no siempre detecta las rutas por sí solo
   if [ "$OS" = "linux" ] && [ -z "$native" ] && [ -n "$flatpak_dir" ] && [ "$spotify_path" != "$flatpak_dir" ]; then
@@ -135,7 +138,7 @@ main() {
     spotify_path="$flatpak_dir"
     ok "Configuradas las rutas de Spotify Flatpak"
   fi
-  prefs_path="$(sp config prefs_path 2>/dev/null || true)"
+  prefs_path="$(sp config prefs_path 2>/dev/null | tail -n 1 || true)"
 
   [ -n "$spotify_path" ] && [ -d "$spotify_path" ] ||
     die "Spicetify no encuentra la carpeta de Spotify. Ábrela con 'spicetify config-dir' y ajusta spotify_path en config-xpui.ini."
@@ -150,6 +153,19 @@ main() {
       sudo chmod a+wr "$spotify_path" </dev/tty
       sudo chmod -R a+wr "$spotify_path/Apps" </dev/tty
       ok "Permisos listos"
+    fi
+  fi
+
+  # macOS: la terminal necesita el permiso «Gestión de apps» para modificar Spotify.app
+  if [ "$OS" = "mac" ]; then
+    local probe="$spotify_path/.pip-lyrics-write-test-$$"
+    if mkdir "$probe" 2>/dev/null; then
+      rmdir "$probe"
+    else
+      die "macOS no deja que esta terminal modifique Spotify.app.
+  1. Abre Ajustes del Sistema > Privacidad y seguridad > Gestión de apps.
+  2. Activa la app de terminal que estás usando (Terminal, iTerm, etc.).
+  3. Cierra esa app por completo (Cmd+Q), vuelve a abrirla y ejecuta otra vez este instalador."
     fi
   fi
 

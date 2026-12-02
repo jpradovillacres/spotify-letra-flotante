@@ -82,6 +82,7 @@ iwr -useb https://raw.githubusercontent.com/jpradovillacres/spotify-letra-flotan
 ### Durante la instalación
 
 - Si el instalador tiene que instalar Spicetify, el instalador de Spicetify pregunta si también quieres **Spicetify Marketplace** (una tienda de temas y extensiones). No hace falta para PiP Lyrics: puedes responder que no.
+- **En macOS**, la app de terminal necesita permiso para modificar Spotify.app. Si el instalador lo indica, abre **Ajustes del Sistema → Privacidad y seguridad → Gestión de apps**, activa tu terminal (Terminal, iTerm, etc.), ciérrala por completo con `Cmd+Q`, vuelve a abrirla y ejecuta otra vez el instalador.
 - Spotify se cierra y se vuelve a abrir solo al final.
 - Si algo falla, el instalador se detiene y explica qué hacer (por ejemplo, abrir Spotify una vez o quitar la versión Snap).
 
