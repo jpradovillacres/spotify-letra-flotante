@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, Arial, sans-serif">
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7b2ff7"/>
+      <stop offset=".55" stop-color="#d6336c"/>
+      <stop offset="1" stop-color="#f59f00"/>
+    </linearGradient>
+    <linearGradient id="hoverShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".45" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".78"/>
+    </linearGradient>
+    <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1320" stop-opacity="1"/>
+      <stop offset="1" stop-color="#1b1320" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="media"><rect x="0" y="28" width="300" height="280"/></clipPath>
+    <symbol id="lyricsIcon" viewBox="0 0 16 16"><path d="M13.426 2.574a2.831 2.831 0 0 0-4.797 1.55l3.247 3.247a2.831 2.831 0 0 0 1.55-4.797M10.5 8.118l-2.619-2.62L4.74 9.075 2.065 12.12a1.287 1.287 0 0 0 1.816 1.816l3.06-2.688 3.56-3.129zM7.12 4.094a4.331 4.331 0 1 1 4.786 4.786l-3.974 3.493-3.06 2.689a2.787 2.787 0 0 1-3.933-3.933l2.676-3.045z"/></symbol>
+    <symbol id="gear" viewBox="0 0 16 16"><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7 1h2l.4 1.8 1.3.6 1.6-1 1.4 1.4-1 1.6.6 1.3L15 7v2l-1.7.4-.6 1.3 1 1.6-1.4 1.4-1.6-1-1.3.6L9 15H7l-.4-1.7-1.3-.6-1.6 1-1.4-1.4 1-1.6-.6-1.3L1 9V7l1.7-.4.6-1.3-1-1.6 1.4-1.4 1.6 1 1.3-.6z"/></symbol>
+    <symbol id="back" viewBox="0 0 16 16"><path d="M2 2h12v9H9v-1.5h3.5v-6h-9V7H2zM2 9h6v5H2z"/></symbol>
+
+    <!-- Ventana del miniplayer con la letra activa -->
+    <g id="window">
+      <rect x="0" y="0" width="300" height="360" rx="10" fill="#121212" stroke="#ffffff26"/>
+      <!-- barra de título del sistema -->
+      <path d="M10 0h280a10 10 0 0 1 10 10v18H0V10A10 10 0 0 1 10 0z" fill="#202124"/>
+      <text x="12" y="18" font-size="11" fill="#c8c8c8">Spotify</text>
+      <circle cx="252" cy="14" r="5" fill="#5f6368"/><circle cx="268" cy="14" r="5" fill="#5f6368"/><circle cx="284" cy="14" r="5" fill="#ea4335"/>
+      <g clip-path="url(#media)">
+        <rect x="0" y="28" width="300" height="280" fill="url(#cover)"/>
+        <circle cx="210" cy="120" r="90" fill="#ffffff" opacity=".12"/>
+        <circle cx="80" cy="250" r="70" fill="#000" opacity=".15"/>
+        <!-- capa de letra (fondo difuminado) -->
+        <rect x="0" y="28" width="300" height="280" fill="#0c0c0c" opacity=".74"/>
+        <text text-anchor="middle" font-weight="700" font-size="16">
+          <tspan x="150" y="86" fill="#ffffff" fill-opacity=".38">Camino de noche por la ciudad</tspan>
+          <tspan x="150" y="116" fill="#ffffff" fill-opacity=".55">las luces me cuentan su historia</tspan>
+          <tspan x="150" y="150" fill="#ffffff" font-size="18.5">y tu voz se queda en la radio</tspan>
+          <tspan x="150" y="182" fill="#ffffff" fill-opacity=".35">mientras el tiempo se va</tspan>
+          <tspan x="150" y="212" fill="#ffffff" fill-opacity=".35">sin pedir permiso</tspan>
+          <tspan x="150" y="242" fill="#ffffff" fill-opacity=".3">♪</tspan>
+          <tspan x="150" y="272" fill="#ffffff" fill-opacity=".2">Todo vuelve a empezar</tspan>
+        </text>
+        <rect x="0" y="28" width="300" height="40" fill="url(#fadeTop)" opacity=".7"/>
+      </g>
+      <!-- cabecera del miniplayer -->
+      <use href="#back" x="12" y="38" width="16" height="16" fill="#e8e8e8"/>
+      <use href="#lyricsIcon" x="244" y="38" width="16" height="16" fill="#1ed760"/>
+      <use href="#gear" x="272" y="38" width="16" height="16" fill="#e8e8e8"/>
+      <!-- información de la canción -->
+      <rect x="0" y="308" width="300" height="52" fill="#121212"/>
+      <text x="14" y="330" font-size="13" font-weight="700" fill="#fff">Canción de ejemplo</text>
+      <text x="14" y="348" font-size="12" fill="#a7a7a7">Artista de ejemplo</text>
+    </g>
+  </defs>
+
+  <rect width="720" height="440" rx="16" fill="#0b0b0b"/>
+
+  <!-- Panel 1: letra activa -->
+  <use href="#window" x="40" y="44"/>
+  <text x="190" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Letra activa</text>
+
+  <!-- Panel 2: al pasar el mouse -->
+  <use href="#window" x="380" y="44"/>
+  <g transform="translate(380 44)">
+    <rect x="0" y="28" width="300" height="280" fill="url(#hoverShade)"/>
+    <!-- A− / A+ -->
+    <rect x="36" y="38" width="28" height="17" rx="8.5" fill="#000" fill-opacity=".6"/>
+    <text x="50" y="50.5" text-anchor="middle" font-size="11" font-weight="700" fill="#eee">A−</text>
+    <rect x="68" y="38" width="28" height="17" rx="8.5" fill="#000" fill-opacity=".6"/>
+    <text x="82" y="50.5" text-anchor="middle" font-size="11" font-weight="700" fill="#eee">A+</text>
+    <!-- controles de Spotify -->
+    <path d="M98 214h3v20h-3zm5 10 13 10v-20z" fill="#fff"/>
+    <circle cx="150" cy="224" r="20" fill="#fff"/>
+    <path d="M144 213v22l17-11z" fill="#000"/>
+    <path d="M199 214h3v20h-3zm-17 0 13 10-13 10z" fill="#fff"/>
+    <!-- barra de progreso -->
+    <text x="12" y="290" font-size="10" fill="#d0d0d0">1:12</text>
+    <rect x="40" y="285" width="220" height="4" rx="2" fill="#ffffff4d"/>
+    <rect x="40" y="285" width="82" height="4" rx="2" fill="#fff"/>
+    <circle cx="122" cy="287" r="6" fill="#fff"/>
+    <text x="268" y="290" font-size="10" fill="#d0d0d0">3:24</text>
+  </g>
+  <text x="530" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Al pasar el mouse</text>
+
+  <!-- leyenda -->
+  <text x="360" y="428" text-anchor="middle" font-size="11" fill="#8a8a8a">Ilustración: el botón verde de la cabecera muestra u oculta la letra. La letra de ejemplo es inventada.</text>
+</svg>
