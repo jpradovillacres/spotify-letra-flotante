@@ -1,0 +1,17 @@
+[
+  {
+    "name": "PiP Lyrics",
+    "description": "Synced lyrics in Spotify's miniplayer (Picture-in-Picture). Letra sincronizada en el reproductor en miniatura de Spotify.",
+    "preview": "docs/img/preview.png",
+    "main": "pip-lyrics.js",
+    "readme": "README.md",
+    "branch": "main",
+    "authors": [
+      {
+        "name": "Jorge David Prado Villacres",
+        "url": "https://github.com/jpradovillacres"
+      }
+    ],
+    "tags": ["lyrics", "miniplayer", "picture-in-picture"]
+  }
+]

@@ -79,6 +79,10 @@ Si Windows muestra «Windows protegió su PC», pulsa **Más información → Ej
 iwr -useb https://raw.githubusercontent.com/jpradovillacres/spotify-letra-flotante/main/install.ps1 | iex
 ```
 
+### Desde Spicetify Marketplace
+
+Si ya usas Spicetify con [Marketplace](https://github.com/spicetify/marketplace), abre **Marketplace** en Spotify, busca **PiP Lyrics** en la pestaña de extensiones y pulsa **Install**. Marketplace la mantiene instalada, pero después de una actualización de Spotify igual tienes que ejecutar `spicetify backup apply` (o el instalador).
+
 ### Durante la instalación
 
 - Si el instalador tiene que instalar Spicetify, el instalador de Spicetify pregunta si también quieres **Spicetify Marketplace** (una tienda de temas y extensiones). No hace falta para PiP Lyrics: puedes responder que no.
@@ -226,7 +230,8 @@ spicetify restore
 | [`install.ps1`](install.ps1) | Instalador para Windows (instalar, reparar y `-Uninstall`) |
 | [`instalar-windows.cmd`](instalar-windows.cmd) | Ejecuta `install.ps1` con doble clic |
 | [`desinstalar-windows.cmd`](desinstalar-windows.cmd) | Ejecuta `install.ps1 -Uninstall` con doble clic |
-| [`docs/img/`](docs/img) | Ilustraciones de este README |
+| [`manifest.json`](manifest.json) | Datos para que la extensión aparezca en Spicetify Marketplace |
+| [`docs/img/`](docs/img) | Ilustraciones de este README y la vista previa de Marketplace |
 | [`LICENSE`](LICENSE) | Licencia MIT |
 
 ## Licencia
